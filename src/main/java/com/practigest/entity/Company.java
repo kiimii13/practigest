@@ -10,6 +10,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,9 +36,13 @@ public class Company {
 	@Column(length = 255, nullable = false)
 	private String address;
 
+	// Teléfono de 9 dígitos
+	@Pattern(regexp = "\\d{9}", message = "El teléfono debe tener 9 dígitos")
 	@Column(length = 30, nullable = false)
 	private String phone;
 
+	// Correo de la empresa
+	@Email(message = "El correo no tiene un formato válido")
 	@Column(length = 150, nullable = false)
 	private String email;
 

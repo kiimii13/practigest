@@ -15,6 +15,8 @@ import jakarta.persistence.InheritanceType;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -44,9 +46,13 @@ public abstract class User {
 	@Column(name = "full_name", length = 120, nullable = false)
 	private String fullName;
 
+	// Correo del usuario
+	@Email(message = "El correo no tiene un formato válido")
 	@Column(length = 150, nullable = false)
 	private String email;
 
+	// Teléfono de 9 dígitos
+	@Pattern(regexp = "\\d{9}", message = "El teléfono debe tener 9 dígitos")
 	@Column(length = 30, nullable = false)
 	private String phone;
 

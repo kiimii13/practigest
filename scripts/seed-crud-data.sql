@@ -47,6 +47,7 @@ INSERT INTO users (
     @student_password_hash,
     'Matias Alejandro Rojas Perez',
     'matias.rojas@example.test',
+    '555100002',
     'Calle Los Robles 278, Santiago',
     TRUE,
     'Programacion'
