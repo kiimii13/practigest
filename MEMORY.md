@@ -48,7 +48,7 @@ La implementación de las Etapas 2 a 6 quedó completada en código: entidades y
 
 ## Próximo paso
 
-Ejecutar las verificaciones manuales finales con instalaciones locales: cargar `scripts/seed-crud-data.sql` en MySQL, iniciar la API con `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`, ejecutar `postman/PractiGest.postman_collection.json`, revisar en DBeaver las filas de `internships` y `audit_records`, y ejecutar la prueba MongoDB con `MONGODB_URI`. La guía breve está en `docs/informeauditoria.md`, el seed público en `scripts/seed-crud-data.sql` y los usernames locales, sin contraseñas, en `docs/USUARIOS-LOCALES.md`. Permanecen pendientes el CRUD HTTP completo, la auditoría completa de `CREATE`/`UPDATE`/`DELETE` y MongoDB. No se generó `README.md`.
+Ejecutar las verificaciones manuales finales con instalaciones locales: cargar `scripts/seed-crud-data.sql` en MySQL, iniciar la API con `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`, ejecutar `postman/PractiGest.postman_collection.json`, revisar en DBeaver las filas de `internships` y `audit_records`, y ejecutar la prueba MongoDB con `MONGODB_URI`. La guía breve está en `docs/informeauditoria.md`, el seed público en `scripts/seed-crud-data.sql`, la guía de inicio en `README.md` y los usernames locales, sin contraseñas, en `docs/USUARIOS-LOCALES.md`. Permanecen pendientes el CRUD HTTP completo, la auditoría completa de `CREATE`/`UPDATE`/`DELETE` y MongoDB.
 
 ## Límites permanentes
 

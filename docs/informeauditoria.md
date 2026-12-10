@@ -109,4 +109,4 @@ También existe evidencia histórica documentada de pruebas dirigidas de persist
 
 ## Veredicto
 
-El proyecto está cerca del cierre técnico, pero no debe declararse completo hasta obtener evidencia real de Postman, auditoría MySQL y MongoDB. No se implementaron funcionalidades nuevas ni se generó el README definitivo.
+El proyecto está cerca del cierre técnico, pero no debe declararse completo hasta obtener evidencia real de Postman, auditoría MySQL y MongoDB. No se implementaron funcionalidades nuevas; `README.md` documenta la configuración y ejecución del proyecto.

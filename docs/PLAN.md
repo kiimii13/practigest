@@ -307,11 +307,11 @@ Todos los requisitos de la matriz de trazabilidad de `ARCHITECTURE.md` tienen un
 - [ ] Revisar que MongoDB solo se usa para la demostración independiente.
 - [x] Verificar en código que no existen endpoints de auditoría, reportes, usuarios ni MongoDB dentro del CRUD.
 - [x] Revisar nombres de paquetes, DTOs, servicios, repositorios y entidades.
-- [x] Eliminar dependencias, archivos y configuraciones que no son necesarias para el alcance; no se creó README.
+- [x] Eliminar dependencias, archivos y configuraciones que no son necesarias para el alcance.
 - [x] Actualizar la documentación técnica necesaria en `PLAN.md` y `MEMORY.md`.
 - [ ] Preparar evidencia final de pruebas, Postman y criterios de la rúbrica después de ejecutar las verificaciones manuales.
 
-**Estado:** Las verificaciones dirigidas de persistencia JPA, integridad referencial, herencia y rollback contra MySQL están completas. Etapa 8 queda abierta por la verificación de arranque documentada, la ejecución manual de Postman y DBeaver, la comprobación CRUD HTTP/auditoría completa y la demostración MongoDB. No se generó `README.md`, conforme a la instrucción.
+**Estado:** Las verificaciones dirigidas de persistencia JPA, integridad referencial, herencia y rollback contra MySQL están completas. Etapa 8 queda abierta por la verificación de arranque documentada, la ejecución manual de Postman y DBeaver, la comprobación CRUD HTTP/auditoría completa y la demostración MongoDB. `README.md` documenta la instalación, ejecución, configuración y uso básico del proyecto.
 
 ### Criterio de entrega
 
