@@ -48,3 +48,4 @@ public class AuditService {
 
 	public record Change(String field, Object before, Object after) {
 	}
+}
