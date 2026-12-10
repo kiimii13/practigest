@@ -39,12 +39,12 @@ public class SecurityConfig {
 					.anyRequest().authenticated())
 			.httpBasic(basic -> basic.authenticationEntryPoint(
 					(request, response, exception) -> writeError(request, response, HttpStatus.UNAUTHORIZED,
-							"Authentication is required")))
+							"Autenticación requerida")))
 			.exceptionHandling(exception -> exception
 					.authenticationEntryPoint((request, response, authException) -> writeError(request, response,
-							HttpStatus.UNAUTHORIZED, "Authentication is required"))
+							HttpStatus.UNAUTHORIZED, "Autenticación requerida"))
 					.accessDeniedHandler((request, response, accessDeniedException) -> writeError(request, response,
-							HttpStatus.FORBIDDEN, "Access is denied")));
+							HttpStatus.FORBIDDEN, "Acceso denegado")));
 
 		return http.build();
 	}
@@ -60,7 +60,7 @@ public class SecurityConfig {
 	UserDetailsService userDetailsService(UserRepository userRepository) {
 		return username -> userRepository.findByLoginIdentifier(username)
 				.map(user -> toUserDetails(user.getLoginIdentifier(), user.getPasswordHash(), user.getUserType(), user.isEnabled()))
-				.orElseThrow(() -> new UsernameNotFoundException("User not found"));
+				.orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
 	}
 
 	// Convertir a detalles de usuario
