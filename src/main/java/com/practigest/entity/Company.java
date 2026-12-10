@@ -1,0 +1,53 @@
+package com.practigest.entity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "companies")
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class Company {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+
+	@Column(length = 150, nullable = false)
+	private String name;
+
+	@Column(length = 255, nullable = false)
+	private String address;
+
+	@Column(length = 30, nullable = false)
+	private String phone;
+
+	@Column(length = 150, nullable = false)
+	private String email;
+
+	@OneToMany(mappedBy = "company")
+	private List<DirectBoss> directBosses = new ArrayList<>();
+
+	@OneToMany(mappedBy = "company")
+	private List<Internship> internships = new ArrayList<>();
+
+	public Company(String name, String address, String phone, String email) {
+		this.name = name;
+		this.address = address;
+		this.phone = phone;
+		this.email = email;
+	}
+}

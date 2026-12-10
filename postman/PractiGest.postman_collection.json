@@ -1,0 +1,484 @@
+{
+  "info": {
+    "name": "PractiGest API",
+    "description": "Pruebas manuales del CRUD de prácticas. Usuarios existentes en local/seed-crud-data.sql. Completar las contraseñas y los identificadores de MySQL antes de ejecutar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "description": "URL base de la API local."
+    },
+    {
+      "key": "studentUsername",
+      "value": "student.one",
+      "description": "Usuario MySQL del estudiante 1: Camila Fernanda Soto Morales."
+    },
+    {
+      "key": "studentPassword",
+      "value": "",
+      "description": "Completar manualmente con la contraseña real de student.one. El hash del seed no permite inferir la contraseña."
+    },
+    {
+      "key": "professorUsername",
+      "value": "professor.one",
+      "description": "Usuario MySQL del profesor: Marcela Andrea Gonzalez Fuentes."
+    },
+    {
+      "key": "professorPassword",
+      "value": "",
+      "description": "Completar manualmente con la contraseña real de professor.one. El hash del seed no permite inferir la contraseña."
+    },
+    {
+      "key": "studentTwoId",
+      "value": "",
+      "description": "ID de student.two en MySQL."
+    },
+    {
+      "key": "companyId",
+      "value": "",
+      "description": "ID de Soluciones Tecnologicas Andinas SpA en MySQL."
+    },
+    {
+      "key": "directBossId",
+      "value": "",
+      "description": "ID de Rodrigo Esteban Munoz Silva en MySQL."
+    },
+    {
+      "key": "supervisorId",
+      "value": "",
+      "description": "ID del profesor supervisor; normalmente coincide con professorId."
+    },
+    {
+      "key": "missingCompanyId",
+      "value": "",
+      "description": "ID de una empresa inexistente para probar 404; completar con un ID que no exista."
+    },
+    {
+      "key": "studentInternshipId",
+      "value": "",
+      "description": "Se completa automáticamente al ejecutar Estudiante - crear práctica propia."
+    },
+    {
+      "key": "professorInternshipId",
+      "value": "",
+      "description": "Se completa automáticamente al ejecutar Profesor - crear práctica para estudiante."
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Sin credenciales - listar todas (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/v1/internships",
+            "description": "Debe responder 401 Unauthorized."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profesor",
+      "item": [
+        {
+          "name": "Crear práctica para estudiante (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{professorUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{professorPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentTwoId}},\n  \"companyId\": {{companyId}},\n  \"directBossId\": {{directBossId}},\n  \"supervisorId\": {{supervisorId}},\n  \"startDate\": \"2026-03-01\",\n  \"endDate\": \"2026-04-30\",\n  \"activitiesDescription\": \"Registro creado por profesor\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/internships",
+            "description": "Ejecutar antes de las pruebas de acceso del estudiante a una práctica ajena."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('professorInternshipId', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar todas (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{professorUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{professorPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/internships"
+          }
+        },
+        {
+          "name": "Consultar cualquier práctica (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{professorUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{professorPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/internships/{{professorInternshipId}}"
+          }
+        },
+        {
+          "name": "Actualizar práctica (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{professorUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{professorPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": {{companyId}},\n  \"directBossId\": {{directBossId}},\n  \"supervisorId\": {{supervisorId}},\n  \"startDate\": \"2026-03-01\",\n  \"endDate\": \"2026-05-15\",\n  \"activitiesDescription\": \"Registro actualizado por profesor\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/internships/{{professorInternshipId}}"
+          }
+        },
+        {
+          "name": "Eliminar práctica (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{professorUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{professorPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/internships/{{professorInternshipId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estudiante",
+      "item": [
+        {
+          "name": "Crear práctica propia (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": {{companyId}},\n  \"directBossId\": {{directBossId}},\n  \"supervisorId\": {{supervisorId}},\n  \"startDate\": \"2026-01-05\",\n  \"endDate\": \"2026-02-27\",\n  \"activitiesDescription\": \"Registro creado por estudiante\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/internships"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('studentInternshipId', pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar propias (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/internships"
+          }
+        },
+        {
+          "name": "Consultar propia (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/internships/{{studentInternshipId}}"
+          }
+        },
+        {
+          "name": "Consultar práctica ajena (403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/internships/{{professorInternshipId}}",
+            "description": "Ejecutar después de crear una práctica para student.two con el profesor."
+          }
+        },
+        {
+          "name": "Actualizar propia rechazada (403)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": {{companyId}},\n  \"directBossId\": {{directBossId}},\n  \"supervisorId\": {{supervisorId}},\n  \"startDate\": \"2026-01-05\",\n  \"endDate\": \"2026-03-01\",\n  \"activitiesDescription\": \"No autorizado\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/internships/{{studentInternshipId}}"
+          }
+        },
+        {
+          "name": "Eliminar propia rechazada (403)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/internships/{{studentInternshipId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validaciones",
+      "item": [
+        {
+          "name": "Fecha inválida (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{studentUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{studentPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": {{companyId}},\n  \"directBossId\": {{directBossId}},\n  \"supervisorId\": {{supervisorId}},\n  \"startDate\": \"2026-03-01\",\n  \"endDate\": \"2026-03-01\",\n  \"activitiesDescription\": \"Debe ser rechazado\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/internships"
+          }
+        },
+        {
+          "name": "Empresa inexistente (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{professorUsername}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{professorPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentTwoId}},\n  \"companyId\": {{missingCompanyId}},\n  \"directBossId\": {{directBossId}},\n  \"supervisorId\": {{supervisorId}},\n  \"startDate\": \"2026-06-01\",\n  \"endDate\": \"2026-07-01\",\n  \"activitiesDescription\": \"Debe ser rechazado\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/internships"
+          }
+        }
+      ]
+    }
+  ]
+}
