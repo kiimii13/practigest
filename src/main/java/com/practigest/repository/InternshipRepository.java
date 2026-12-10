@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.practigest.entity.Internship;
 
+// Repositorio de prácticas
 public interface InternshipRepository extends JpaRepository<Internship, Long> {
 
 	List<Internship> findByStudent_Id(Long studentId);

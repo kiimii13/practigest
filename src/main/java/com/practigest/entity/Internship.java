@@ -19,6 +19,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+// Práctica
 @Entity
 @Table(name = "internships")
 @Getter
@@ -26,6 +27,7 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Internship {
 
+	// // Datos de la práctica
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -61,6 +63,7 @@ public class Internship {
 	@Column(name = "updated_at", nullable = false)
 	private LocalDateTime updatedAt;
 
+	// Constructor
 	public Internship(LocalDate startDate, LocalDate endDate, String activitiesDescription, Student student,
 			Company company, DirectBoss directBoss, Professor supervisor) {
 		this.startDate = startDate;

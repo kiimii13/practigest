@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
+// Datos para actualizar una práctica
 public record InternshipUpdateRequest(
 		@NotNull @Positive Long companyId,
 		@NotNull @Positive Long directBossId,

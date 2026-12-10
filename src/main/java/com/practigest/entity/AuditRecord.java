@@ -20,6 +20,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+// Registro de auditoría
 @Entity
 @Table(name = "audit_records")
 @Getter
@@ -27,6 +28,7 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class AuditRecord {
 
+	// Datos del registro de auditoría
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -51,6 +53,7 @@ public class AuditRecord {
 	@Column(nullable = false, columnDefinition = "json")
 	private String changes;
 
+	// Constructor
 	public AuditRecord(AuditAction action, String entityName, Long entityId, User actor, String changes) {
 		this.action = action;
 		this.entityName = entityName;

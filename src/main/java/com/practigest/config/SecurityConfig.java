@@ -28,6 +28,7 @@ import com.practigest.repository.UserRepository;
 @EnableWebSecurity
 public class SecurityConfig {
 
+    // Configuración de seguridad 
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
@@ -48,11 +49,13 @@ public class SecurityConfig {
 		return http.build();
 	}
 
+	// Encriptar contraseñas
 	@Bean
 	PasswordEncoder passwordEncoder() {
 		return PasswordEncoderFactories.createDelegatingPasswordEncoder();
 	}
 
+	// Buscar usuario para el login
 	@Bean
 	UserDetailsService userDetailsService(UserRepository userRepository) {
 		return username -> userRepository.findByLoginIdentifier(username)
@@ -60,6 +63,7 @@ public class SecurityConfig {
 				.orElseThrow(() -> new UsernameNotFoundException("User not found"));
 	}
 
+	// Convertir a detalles de usuario
 	private UserDetails toUserDetails(String username, String passwordHash, UserType userType, boolean enabled) {
 		return User.withUsername(username)
 				.password(passwordHash)
@@ -68,6 +72,7 @@ public class SecurityConfig {
 				.build();
 	}
 
+	// Responder errores 401 y 403 en JSON
 	private void writeError(HttpServletRequest request, HttpServletResponse response, HttpStatus status, String message) {
 		response.setStatus(status.value());
 		response.setContentType(MediaType.APPLICATION_JSON_VALUE);
@@ -83,6 +88,7 @@ public class SecurityConfig {
 		}
 	}
 
+	// Convertir a JSON
 	private String json(String value) {
 		return "\"" + value
 				.replace("\\", "\\\\")

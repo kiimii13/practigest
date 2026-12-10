@@ -18,6 +18,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+// Directo responsable
 @Entity
 @Table(name = "direct_bosses")
 @Getter
@@ -25,6 +26,7 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class DirectBoss {
 
+	// Datos del directo responsable
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -45,6 +47,7 @@ public class DirectBoss {
 	@OneToMany(mappedBy = "directBoss")
 	private List<Internship> internships = new ArrayList<>();
 
+	// Constructor
 	public DirectBoss(String fullName, String email, String phone, Company company) {
 		this.fullName = fullName;
 		this.email = email;

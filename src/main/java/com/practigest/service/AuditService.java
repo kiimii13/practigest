@@ -10,6 +10,7 @@ import com.practigest.entity.Internship;
 import com.practigest.entity.User;
 import com.practigest.repository.AuditRecordRepository;
 
+// Servicio que registra la auditoría de las prácticas
 @Service
 public class AuditService {
 
@@ -47,4 +48,3 @@ public class AuditService {
 
 	public record Change(String field, Object before, Object after) {
 	}
-}

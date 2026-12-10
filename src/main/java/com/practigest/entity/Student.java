@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+// Estudiante
 @Entity
 @DiscriminatorValue("STUDENT")
 @Getter
@@ -31,6 +32,7 @@ public class Student extends User {
 		this.career = career;
 	}
 
+	// Constructor
 	@Override
 	public UserType getUserType() {
 		return UserType.STUDENT;

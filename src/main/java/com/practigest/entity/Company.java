@@ -15,6 +15,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+// Empresa
 @Entity
 @Table(name = "companies")
 @Getter
@@ -22,6 +23,7 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Company {
 
+	// Datos de la empresa
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -44,6 +46,7 @@ public class Company {
 	@OneToMany(mappedBy = "company")
 	private List<Internship> internships = new ArrayList<>();
 
+	// Constructor
 	public Company(String name, String address, String phone, String email) {
 		this.name = name;
 		this.address = address;

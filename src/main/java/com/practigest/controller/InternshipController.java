@@ -31,6 +31,7 @@ public class InternshipController {
 		this.internshipService = internshipService;
 	}
 
+	// Crear una nueva práctica
 	@PostMapping
 	public ResponseEntity<InternshipResponse> create(@Valid @RequestBody InternshipCreateRequest request,
 			Authentication authentication, UriComponentsBuilder uriBuilder) {
@@ -38,22 +39,26 @@ public class InternshipController {
 		return ResponseEntity.created(uriBuilder.path("/api/v1/internships/{id}").build(response.id())).body(response);
 	}
 
+	// Obtener todas las prácticas
 	@GetMapping
 	public List<InternshipResponse> findAll(Authentication authentication) {
 		return internshipService.findAll(authentication.getName());
 	}
 
+	// Obtener una práctica por su ID
 	@GetMapping("/{id}")
 	public InternshipResponse findById(@PathVariable Long id, Authentication authentication) {
 		return internshipService.findById(id, authentication.getName());
 	}
 
+	// Actualizar una práctica
 	@PutMapping("/{id}")
 	public InternshipResponse update(@PathVariable Long id, @Valid @RequestBody InternshipUpdateRequest request,
 			Authentication authentication) {
 		return internshipService.update(id, request, authentication.getName());
 	}
 
+	// Eliminar una práctica
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> delete(@PathVariable Long id, Authentication authentication) {
 		internshipService.delete(id, authentication.getName());

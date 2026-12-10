@@ -20,6 +20,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+// Usuario
 @Entity
 @Table(name = "users", uniqueConstraints = @UniqueConstraint(name = "uk_users_login_identifier", columnNames = "login_identifier"))
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
@@ -29,6 +30,7 @@ import lombok.Setter;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class User {
 
+	// Datos del usuario
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
@@ -57,6 +59,7 @@ public abstract class User {
 	@OneToMany(mappedBy = "actor")
 	private List<AuditRecord> auditRecords = new ArrayList<>();
 
+	// Constructor
 	protected User(String loginIdentifier, String passwordHash, String fullName, String email, String phone,
 			String address, boolean enabled) {
 		this.loginIdentifier = loginIdentifier;

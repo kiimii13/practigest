@@ -3,6 +3,7 @@ package com.practigest.dto.response;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+// Datos que devuelve la API de una práctica
 public record InternshipResponse(
 		Long id,
 		LocalDate startDate,
@@ -15,6 +16,7 @@ public record InternshipResponse(
 		LocalDateTime createdAt,
 		LocalDateTime updatedAt) {
 
+	// Datos del estudiante
 	public record StudentResponse(
 			Long id,
 			String fullName,
@@ -24,6 +26,7 @@ public record InternshipResponse(
 			String address) {
 	}
 
+	// Datos de la empresa
 	public record CompanyResponse(
 			Long id,
 			String name,
@@ -32,6 +35,7 @@ public record InternshipResponse(
 			String email) {
 	}
 
+	// Datos del directo responsable
 	public record DirectBossResponse(
 			Long id,
 			String fullName,
@@ -39,6 +43,7 @@ public record InternshipResponse(
 			String phone) {
 	}
 
+	// Datos del profesor supervisor
 	public record ProfessorResponse(
 			Long id,
 			String fullName,
